@@ -49,12 +49,13 @@ describe("shareable.milestone", () => {
     expect(item.visible_where).toEqual({ column: "visibility", values: ["everyone"] });
   });
 
-  // No file_acls.read: the public page serves every photo on the row. Adding a
-  // read ACL (e.g. uploader-only) would hide photos uploaded by anyone other
-  // than the adult who made the link.
-  it("carries the photos from file_ids, with no file read ACL", () => {
+  // file_acls.read "rows": a photo opens for whoever can read a milestone
+  // naming it, so the public page serves every photo on a row the link's
+  // creator can read, whoever uploaded it. An uploader-shaped rule
+  // (uploader_only) would hide photos uploaded by anyone but the creator.
+  it("carries the photos from file_ids, read through the rows that name them", () => {
     expect(item.files.ids_column).toBe("file_ids");
-    expect(manifest.file_acls?.read).toBeUndefined();
+    expect(manifest.file_acls?.read).toBe("rows");
   });
 
   it("is read-only: no submit form, feed or aggregates", () => {

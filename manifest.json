@@ -137,6 +137,9 @@
       }
     ]
   },
+  "file_acls": {
+    "read": "rows"
+  },
   "file_columns": {
     "milestones": { "list_columns": ["file_ids"] }
   },
