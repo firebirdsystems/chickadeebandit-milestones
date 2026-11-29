@@ -39,7 +39,8 @@
     "milestones": {"sql": "SELECT * FROM app_milestones__milestones ORDER BY occurred_date DESC, created_at DESC, id DESC LIMIT 101"}
   },
   "db_plaintext_columns": [
-    "date_precision"
+    "date_precision",
+    "file_ids"
   ],
   "glance": {
     "source": {
